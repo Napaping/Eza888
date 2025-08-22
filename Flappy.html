@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy naRoblox</title>
+    <style>
+        .button {
+          border: none;
+          color: white;
+          padding: 15px 32px;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          font-size: 16px;
+          margin: 4px 2px;
+          cursor: pointer;
+          position: absolute; 
+          top: 67%; 
+          left: 90px ;
+        }
+        
+        .button1 {background-color: #304ffe;border-radius: 12px}
+    </style>
+</head>
+<body style="height: 100vh; background: #111; text-align: center;">
+    <canvas id="c" width="500" height="500">
+    </canvas>
+    <script>
+        context = c.getContext('2d');
+        const rb = new Image();
+        rb.src = "https://i.pinimg.com/originals/a8/2b/da/a82bdac79bbc41e122b46a733ca37e36.png"
+        rbX = santaDY = score = bestScore = 0;
+        rbSize = 75;
+        pipeWidth = topPipeBottomY = 70;
+        interval = 20;
+        rbY = pipeGap = 200;
+        canvasSize = pipeX = 500;
+        c.onclick = () => { rbDY = 5 }
+        setInterval(() => {
+            context.fillStyle = "skyblue";
+            context.fillRect(0, 0, canvasSize, canvasSize); // Draw sky
+            rbY -= rbDY -= 0.3; // Gravity
+            context.drawImage(rb, rbX, rbY, rbSize, rbSize); // Draw charector
+            context.fillStyle = "Green";
+            pipeX -= 10; // Move pipe
+            pipeX < -pipeWidth && ((pipeX = canvasSize), (topPipeBottomY = pipeGap * Math.random()))
+            // reset pipe and random pipe gap
+            context.fillRect(pipeX, 0, pipeWidth, topPipeBottomY); // Draw top pipe
+            context.fillRect(pipeX, topPipeBottomY + pipeGap, pipeWidth, canvasSize); // Draw bottom pipe
+            context.fillStyle = "black";
+            context.fillText(score++, 10, 15); // Increase and draw score
+            bestScore = bestScore < score ? score : bestScore; // New best score
+            context.fillText(`Bestscore: ${bestScore}`, 10, 25); // Draw best score
+            (((rbY < topPipeBottomY || rbY > topPipeBottomY + pipeGap) && pipeX < rbSize) // charector hit pipe
+            || santaY > canvasSize) && // charector falls of screen
+            ((rbDY = 0), (rbY = 200), (pipeX = canvasSize), (score = 0)); // charector died
+        }, interval)
+    </script>
+ 
+</body>
+<form>
+    <input type="button"  class="button button1" value="Go back!" onclick="history.back()">
+</form>
+</html>
